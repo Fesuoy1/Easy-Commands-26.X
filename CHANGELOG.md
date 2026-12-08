@@ -1,5 +1,10 @@
 # Changelog History
 
+## [2.4.2-*] - 2026-12-09
+
+### Changes:
+- Ported to Minecraft 26.4
+
 ## [2.4.1-*] - 2026-09-16
 
 ### Changes:
