@@ -2,9 +2,10 @@ package org.mod.easy_commands.command.enchant;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -45,7 +46,7 @@ public class EnchantPickaxeCommand implements Command<CommandSourceStack> {
                 EnchantmentHelper.updateEnchantments(stack, mutable -> {
                     for (Map.Entry<String, ResourceKey<Enchantment>> entry : ENCHANTMENT_MAP.entrySet()) {
                         try {
-                            mutable.set(lookup.getOrThrow(entry.getValue()), IntegerArgumentType.getInteger(context, entry.getKey()));
+                            mutable.set(lookup.getOrThrow(entry.getValue()), IntegerArgument.getInteger(context, entry.getKey()));
                             enchanted[0] = true;
                         } catch (IllegalArgumentException _) {} // optional
                     }
@@ -63,16 +64,16 @@ public class EnchantPickaxeCommand implements Command<CommandSourceStack> {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("enchantpickaxe")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
-                .then(Commands.argument("efficiency", IntegerArgumentType.integer(-1))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+                .then(Commands.argument("efficiency", IntegerArgument.integer(-1))
                     .executes(new EnchantPickaxeCommand())
-                .then(Commands.argument("fortune", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("fortune", IntegerArgument.integer(-1))
                     .executes(new EnchantPickaxeCommand())
-                .then(Commands.argument("mending", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("mending", IntegerArgument.integer(-1))
                     .executes(new EnchantPickaxeCommand())
-                .then(Commands.argument("unbreaking", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("unbreaking", IntegerArgument.integer(-1))
                     .executes(new EnchantPickaxeCommand())
-                .then(Commands.argument("silkTouch", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("silkTouch", IntegerArgument.integer(-1))
                     .executes(new EnchantPickaxeCommand())
                 ))))));
     }

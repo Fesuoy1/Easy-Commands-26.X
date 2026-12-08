@@ -2,12 +2,13 @@ package org.mod.easy_commands.command.enchant;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -24,7 +25,7 @@ public class KnockbackStickCommand implements Command<CommandSourceStack> {
     public int run(CommandContext<CommandSourceStack> context) {
         int level = 10;
         try {
-            level = IntegerArgumentType.getInteger(context, "level");
+            level = IntegerArgument.getInteger(context, "level");
         } catch (IllegalArgumentException _) {}
 
         ServerPlayer player = context.getSource().getPlayer();
@@ -47,14 +48,8 @@ public class KnockbackStickCommand implements Command<CommandSourceStack> {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("knockbackstick")
                 .executes(new KnockbackStickCommand())
-                .then(Commands.argument("level", IntegerArgumentType.integer())
-                        .suggests((_, builder) -> {
-                            builder.suggest(5);
-                            builder.suggest(10);
-                            builder.suggest(30);
-                            builder.suggest(50);
-                            return builder.buildFuture();
-                        })
+                .then(Commands.argument("level", IntegerArgument.integer())
+                        .suggests(SuggestLiteralString.suggestLiteral("5", "10", "30", "50"))
                         .executes(new KnockbackStickCommand())
                         .then(Commands.argument("target", EntityArgument.player())
                                 .executes(new KnockbackStickCommand()))));

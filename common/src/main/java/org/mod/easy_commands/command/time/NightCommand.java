@@ -4,24 +4,20 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 
 public class NightCommand implements Command<CommandSourceStack> {
 
     @Override
     public int run(CommandContext<CommandSourceStack> context) {
-        try {
-            context.getSource().dispatcher().execute("time set 13000", context.getSource());
-        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
-            context.getSource().sendFailure(Component.literal("Failed to set time"));
-        }
+        context.getSource().getServer().getCommands().performPrefixedCommand(context.getSource(), "time set 13000");
         return Command.SINGLE_SUCCESS;
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("night")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .executes(new NightCommand()));
     }
 }

@@ -2,9 +2,10 @@ package org.mod.easy_commands.command.enchant;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -49,7 +50,7 @@ public class EnchantSpearCommand implements Command<CommandSourceStack> {
                 EnchantmentHelper.updateEnchantments(stack, mutable -> {
                     for (Map.Entry<String, ResourceKey<Enchantment>> entry : ENCHANTMENT_MAP.entrySet()) {
                         try {
-                            mutable.set(lookup.getOrThrow(entry.getValue()), IntegerArgumentType.getInteger(context, entry.getKey()));
+                            mutable.set(lookup.getOrThrow(entry.getValue()), IntegerArgument.getInteger(context, entry.getKey()));
                             enchanted[0] = true;
                         } catch (IllegalArgumentException _) {}
                     }
@@ -67,24 +68,24 @@ public class EnchantSpearCommand implements Command<CommandSourceStack> {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("enchantspear")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
-                .then(Commands.argument("sharpness", IntegerArgumentType.integer(-1))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
+                .then(Commands.argument("sharpness", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
-                .then(Commands.argument("smite", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("smite", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
-                .then(Commands.argument("baneOfArthropods", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("baneOfArthropods", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
-                .then(Commands.argument("knockback", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("knockback", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
-                .then(Commands.argument("fireAspect", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("fireAspect", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
-                .then(Commands.argument("looting", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("looting", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
-                .then(Commands.argument("lunge", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("lunge", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
-                .then(Commands.argument("mending", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("mending", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
-                .then(Commands.argument("unbreaking", IntegerArgumentType.integer(-1))
+                .then(Commands.argument("unbreaking", IntegerArgument.integer(-1))
                     .executes(new EnchantSpearCommand())
                 ))))))))));
     }

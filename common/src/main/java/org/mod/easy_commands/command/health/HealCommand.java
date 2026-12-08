@@ -2,10 +2,11 @@ package org.mod.easy_commands.command.health;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerLevel;
@@ -24,7 +25,7 @@ public class HealCommand implements Command<CommandSourceStack> {
             for (ServerPlayer player : players) {
                 player.setHealth(player.getMaxHealth());
                 try {
-                    if (BoolArgumentType.getBool(context, "alsoFeed")) {
+                    if (BooleanArgument.getBool(context, "alsoFeed")) {
                         player.getFoodData().eat(20, 20);
                     }
                 } catch (IllegalArgumentException _) {} // optional
@@ -37,9 +38,9 @@ public class HealCommand implements Command<CommandSourceStack> {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("heal")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(Commands.argument("players", EntityArgument.players())
-                        .then(Commands.argument("alsoFeed", BoolArgumentType.bool())
+                        .then(Commands.argument("alsoFeed", BooleanArgument.bool())
                                 .executes(new HealCommand()))
                         .executes(new HealCommand())));
     }

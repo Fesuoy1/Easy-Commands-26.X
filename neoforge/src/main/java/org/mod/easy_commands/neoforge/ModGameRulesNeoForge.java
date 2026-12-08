@@ -1,9 +1,10 @@
 package org.mod.easy_commands.neoforge;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.DoubleArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -30,7 +31,7 @@ public class ModGameRulesNeoForge {
                 new GameRule<>(
                     GameRuleCategory.MISC,
                     GameRuleType.INT,
-                    IntegerArgumentType.integer(1),
+                    new IntegerArgument(MinMaxBounds.Bounds.atLeast(1)),
                     GameRuleTypeVisitor::visitInteger,
                     Codec.intRange(1, 256),
                     i -> i,
@@ -45,7 +46,7 @@ public class ModGameRulesNeoForge {
                 new GameRule<>(
                     GameRuleCategory.MISC,
                     GameRuleType.BOOL,
-                    BoolArgumentType.bool(),
+                    BooleanArgument.INSTANCE,
                     GameRuleTypeVisitor::visitBoolean,
                     Codec.BOOL,
                     b -> b ? 1 : 0,
@@ -60,7 +61,7 @@ public class ModGameRulesNeoForge {
                 new GameRule<>(
                     GameRuleCategory.MISC,
                     GameRuleType.INT,
-                    DoubleArgumentType.doubleArg(0.1),
+                    new DoubleArgument(MinMaxBounds.Bounds.atLeast(0.1)),
                     (visitor, rule) -> visitor.visit(rule),
                     Codec.DOUBLE,
                     d -> (int) Math.round(d),

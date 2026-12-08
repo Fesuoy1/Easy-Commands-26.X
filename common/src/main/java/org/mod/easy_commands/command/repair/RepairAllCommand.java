@@ -2,9 +2,10 @@ package org.mod.easy_commands.command.repair;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +23,7 @@ public class RepairAllCommand implements Command<CommandSourceStack> {
 
         boolean repairInventory = false;
         try {
-            repairInventory = BoolArgumentType.getBool(context, "repairInventory");
+            repairInventory = BooleanArgument.getBool(context, "repairInventory");
         } catch (IllegalArgumentException _) {}
 
         if (repairInventory) {
@@ -54,9 +55,9 @@ public class RepairAllCommand implements Command<CommandSourceStack> {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("repairall")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .executes(new RepairAllCommand())
-                .then(Commands.argument("repairInventory", BoolArgumentType.bool())
+                .then(Commands.argument("repairInventory", BooleanArgument.bool())
                         .executes(new RepairAllCommand())));
     }
 }

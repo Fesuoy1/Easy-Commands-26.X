@@ -2,9 +2,10 @@ package org.mod.easy_commands.command.explosive;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import org.mod.easy_commands.ModGameRules;
@@ -14,7 +15,7 @@ public class ToggleExplosiveProjectilesCommand implements Command<CommandSourceS
     @Override
     public int run(CommandContext<CommandSourceStack> context) {
         try {
-            boolean value = BoolArgumentType.getBool(context, "value");
+            boolean value = BooleanArgument.getBool(context, "value");
             context.getSource().getLevel().getGameRules().set(ModGameRules.EXPLOSIVE_PROJECTILES_ENABLED, value, context.getSource().getServer());
             String message = value ? "enabled" : "disabled";
             context.getSource().sendSuccess(() -> Component.literal("Explosive projectiles " + message), true);
@@ -29,9 +30,9 @@ public class ToggleExplosiveProjectilesCommand implements Command<CommandSourceS
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("toggleExplosiveProjectiles")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .executes(new ToggleExplosiveProjectilesCommand())
-                .then(Commands.argument("value", BoolArgumentType.bool())
+                .then(Commands.argument("value", BooleanArgument.bool())
                         .executes(new ToggleExplosiveProjectilesCommand())));
     }
 }
